@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComuFix | Gestión de Mantenimiento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <span class="menu-btn">&#9776;</span>
+            <div class="header-text">
+                <h1>ComuFix | Gestión de Mantenimiento</h1>
+                <p>Panel Vecinal v1.0</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <h2>ComuFix</h2>
+            <p>Reporta, gestiona y soluciona los problemas de tu comunidad en tiempo real.</p>
+            <button id="openModal" class="btn-create">+ Reportar avería</button>
+        </div>
+    </section>
+
+    <!-- Barra de estadísticas corregida -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <span class="num" id="count-total">0</span>
+            <span class="label">REPORTES TOTALES</span>
+        </div>
+        <div class="stat-card">
+            <span class="num" id="count-nuevos">0</span>
+            <span class="label">PENDIENTES</span>
+        </div>
+        <div class="stat-card">
+            <span class="num" id="count-curso">0</span>
+            <span class="label">EN REPARACIÓN</span>
+        </div>
+        <div class="stat-card">
+            <span class="num" id="count-resueltos">0</span>
+            <span class="label">SOLUCIONADOS</span>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="tickets-header">
+            <p>Tickets registrados: <strong id="reg-count">0</strong></p>
+            <button id="clearAll" class="btn-clear">Limpiar tarjetas</button>
+        </div>
+        
+        <h2 class="section-title">Lista de Indicentes: </h2>
+        <div id="ticketsGrid" class="tickets-grid"></div>
+    </main>
+
+    <!-- Modal Formulario -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Nuevo Ticket</h3>
+                <button id="closeX" class="close-x">X</button>
+            </div>
+            <form id="ticketForm" class="modal-body">
+                <div class="field"><label>TÍTULO *</label><input type="text" id="titulo" placeholder="Ej. falta de servicios básicos (agua, luz)" required></div>
+                <div class="field"><label>DESCRIPCIÓN</label><textarea id="descripcion" rows="3" placeholder="Detalles del problema..."></textarea></div>
+                <div class="row">
+                    <div class="field">
+                        <label>PRIORIDAD</label>
+                        <select id="prioridad">
+                            <option value="Baja">Baja</option>
+                            <option value="Media">Media</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Urgente">Urgente</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>ESTADO</label>
+                        <select id="estado">
+                            <option value="Nuevo">Nuevo</option>
+                            <option value="En curso">En curso</option>
+                            <option value="Resuelto">Resuelto</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="button" id="btnCancel" class="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-submit">Crear ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3 class="footer-logo">COMUFIX</h3>
+            <p>Mejorando la convivencia mediante la transparencia en el mantenimiento de espacios comunes.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Enlaces rápidos</h4>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Historial de arreglos</a></li>
+                <li><a href="#">Normas de la comunidad</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Administración</h4>
+            <p>administracion@comufix.com/p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> ComuFix - Gestión Comunitaria Inteligente.</p>
+    </div>
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>

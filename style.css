@@ -1,0 +1,235 @@
+:root {
+    --header-dark: #2D3436;
+    --teal-main: #4d7c71;
+    --teal-hover: #3a5e56;
+    --bg-light: #f3f4f6;
+    --text-gray: #6b7280;
+    /* Colores Etiquetas Estado */
+    --bg-nuevo: #ebf2ff; --text-nuevo: #4a86f7;
+    --bg-curso: #fff9db; --text-curso: #f59f00;
+    --bg-resuelto: #e6fcf5; --text-resuelto: #0ca678;
+    /* Prioridad */
+    --prio-urgente: #fa5252;
+}
+
+body { 
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: var(--bg-light); 
+    color: #1f2937; 
+}
+
+/* Header */
+.main-header { 
+    background: var(--header-dark); 
+    color: white; padding: 1rem 2rem; 
+}
+
+.header-content { 
+    display: flex; 
+    align-items: center; 
+    gap: 1rem; 
+}
+
+.menu-btn { 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+}
+
+.header-text h1 { 
+    margin: 0; 
+    font-size: 1.2rem; 
+}
+
+.header-text p { 
+    margin: 0; 
+    font-size: 0.8rem; 
+    opacity: 0.7; 
+}
+
+.hero { 
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://afincaaf.es/wp-content/uploads/2019/05/Mantenimiento-reparaciones-y-obra-de-reforma-en-una-comunidad-scaled.jpg') center/cover;
+    height: 250px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    color: white;
+}
+
+.hero-inner h2 { 
+    margin-bottom: 0.5rem; 
+}
+
+.btn-create { 
+    background: #ff9100; 
+    border: none; 
+    padding: 0.8rem 1.5rem; 
+    font-weight: bold; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+}
+
+.btn-create:hover { 
+    background: white; 
+    transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+}
+
+
+.stats-bar { 
+    display: flex; 
+    max-width: 900px; 
+    margin: -35px auto 20px; 
+    background: white; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    padding: 1.5rem;
+}
+
+.stat-card { 
+    flex: 1; text-align: center; 
+    border-right: 1px solid #edf2f7; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 5px; 
+}
+.stat-card:last-child { border: none; }
+.stat-card .num { font-size: 1.8rem; font-weight: 800; color: #111827; }
+.stat-card .label { font-size: 0.75rem; font-weight: 600; color: var(--text-gray); letter-spacing: 1px; }
+
+
+.container { 
+    max-width: 1000px; 
+    margin: 40px auto; 
+    padding: 0 20px; 
+}
+.tickets-header { 
+    display: flex; justify-content: space-between; 
+    align-items: center; margin-bottom: 2rem; 
+}
+.btn-clear { 
+    background: white; 
+    border: 1px solid #d1d5db; 
+    padding: 0.5rem 1rem; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    transition: 0.2s; 
+}
+.btn-clear:hover { 
+    background: #fee2e2; 
+    border-color: #ef4444; 
+    color: #b91c1c; 
+}
+
+
+.tickets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+
+.ticket-card { 
+    background: white; 
+    padding: 1.5rem; 
+    border-radius: 12px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+    border-left: 6px solid #d1d5db; 
+    transition: transform 0.3s; 
+}
+.ticket-card:hover { transform: translateY(-5px); }
+.ticket-card h3 { margin: 0 0 0.8rem; font-size: 1.25rem; }
+
+/* Clases de Prioridad (Bordes) */
+.prio-Baja { 
+    border-left-color: #3b82f6; 
+}
+.prio-Media { 
+    border-left-color: #f59e0b; 
+}
+.prio-Alta { 
+    border-left-color: #ef4444; 
+}
+.prio-Urgente { 
+    border-left-color: #7f1d1d; 
+}
+
+.status-tag { display: inline-block; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+.tag-Nuevo { background: var(--bg-nuevo); color: var(--text-nuevo); }
+.tag-En-curso { background: var(--bg-curso); color: var(--text-curso); }
+.tag-Resuelto { background: var(--bg-resuelto); color: var(--text-resuelto); }
+
+.card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.btn-card { flex: 1; padding: 0.5rem; border: 1px solid #e5e7eb; background: white; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: 0.2s; }
+.btn-card:hover { background: #f9fafb; border-color: #9ca3af; }
+
+
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); display:none; justify-content:center; align-items:center; z-index: 100; backdrop-filter: blur(2px); }
+.modal-box { background: white; width: 450px; border-radius: 12px; overflow: hidden; animation: animModal 0.3s ease-out; }
+@keyframes animModal { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.modal-header { background: var(--header-dark); color: white; padding: 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+.close-x { background: rgba(255,255,255,0.1); border: none; color: white; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+.modal-body { padding: 1.5rem; }
+.field { margin-bottom: 1rem; display: flex; flex-direction: column; }
+.field label { font-size: 0.7rem; font-weight: bold; color: var(--text-gray); margin-bottom: 4px; }
+.field input, .field textarea, .field select { padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; outline: none; }
+.field input:focus { border-color: var(--teal-main); }
+.actions { display: flex; gap: 1rem; margin-top: 1rem; }
+.btn-cancel { flex: 1; background: #9ca3af; color: white; border: none; padding: 0.7rem; border-radius: 6px; cursor: pointer; }
+.btn-submit { flex: 2; background: var(--teal-main); color: white; border: none; padding: 0.7rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.main-footer {
+    background-color: #2D3436; 
+    color: #ffffff;
+    padding: 40px 0 20px 0;
+    margin-top: 50px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.footer-section {
+    margin-bottom: 20px;
+    min-width: 200px;
+}
+
+.footer-logo {
+    color: #f39c12; /* Un toque vibrante para resaltar */
+    margin-bottom: 10px;
+}
+
+.footer-section h4 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f39c12;
+    display: inline-block;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #34495e;
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 0.9em;
+    color: #7f8c8d;
+}
